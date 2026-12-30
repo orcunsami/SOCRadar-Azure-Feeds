@@ -282,6 +282,8 @@ rc, out, calls, _ = play("deletefail")
 check(rc != 0 and "NOT queued" in out and "cleanup: delete queued" not in out and "All six deployment paths" in out,
       "deletefail: a delete that failed still read as queued, rc=%s\n%s" % (rc, out[-400:]))
 
+check("curl -s " not in open(os.path.join(REPO, "scripts", "test_deploy_paths.sh")).read(), "curl -s without -S hides why a request failed")
+
 if failures:
     for f in failures:
         print("FAIL " + f)

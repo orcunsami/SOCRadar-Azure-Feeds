@@ -379,8 +379,8 @@ check(rc != 0 and row(out, "Import Run") == "FAIL (HTTP 500)" and row(out, "Seco
 def curls(sc): return [l for l in CALLS[sc].splitlines() if l.startswith("curl ")]
 def n15(sc): return CALLS[sc].count("sleep 15\n")
 play("healthy")
-check(CANARY not in CALLS["healthy"] and curls("healthy") and all("--max-time 60" in l for l in curls("healthy")),
-      "healthy: the key is on the curl argv, or a curl call has no --max-time 60\n%s" % curls("healthy"))
+check(CANARY not in CALLS["healthy"] and curls("healthy") and all("-sS --max-time 60" in l for l in curls("healthy")),
+      "healthy: the key is on the curl argv, or a curl call has no -sS --max-time 60\n%s" % curls("healthy"))
 check("hdrfile-mode 600" in CALLS["healthy"], "healthy: the key header file is not 0600")
 check(XRUN[0] == 0 and CANARY not in XRUN[1] and CANARY not in XRUN[2],
       "bash -x showed the master key (rc=%s): %s" % (XRUN[0], [l for l in XRUN[1].splitlines() if CANARY in l][:3]))

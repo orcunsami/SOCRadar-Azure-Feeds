@@ -98,7 +98,7 @@ trigger_function() {
     # A freshly started app answers 502/503 on the admin endpoint while it cold-starts:
     # 5xx or no answer is tried 3 times, 15 s apart; 4xx is a real answer and is not retried.
     for attempt in 1 2 3; do
-        code=$(curl -s --max-time 60 -o /dev/null -w "%{http_code}" \
+        code=$(curl -sS --max-time 60 -o /dev/null -w "%{http_code}" \
             -X POST "https://${FUNC_APP_NAME}.azurewebsites.net/admin/functions/socradar_feeds_import" \
             -H @"$HDRFILE" \
             -H "Content-Type: application/json" \
